@@ -1,0 +1,42 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+ 
+@import "nativewind/theme";
+
+ @theme { 
+    --color-indigo: #1A1560;
+    --color-indigo-mid: #2D2590;
+     --color-gold: #C9A96E;
+     --color-walnut: #3D2C1E;
+     --color-terracotta: #A0785A;
+     --color-linen: #F5EFE6;
+     --color-sand: #EDE8E3;
+     --color-cream: #FFFDF9;
+     --color-warm: #E8E0D8;
+     --color-rust: #B85C3A;
+     --color-error: #C0392B;
+
+     --spacing: 0.25rem;
+
+  /* BORDER RADIUS */
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
+
+  /* FONTS */
+  --font-sans: Inter_400Regular, sans-serif;
+  --font-medium: Inter_600SemiBold, sans-serif;
+  --font-bold: Inter_700Bold, sans-serif;
+  --font-black: Inter_800ExtraBold, sans-serif;
+  --font-serif: Georgia, serif;
+}
+
+
+
+
+
+
+
+
+

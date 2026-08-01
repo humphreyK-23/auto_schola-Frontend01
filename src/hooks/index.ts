@@ -1,10 +1,13 @@
-import { useState, useEffect, useCallback } from "react";
-import { useAuth } from "../context/AuthContext";
+import { useCallback, useEffect, useState } from "react";
 import * as api from "../api";
 import {
-  UserStats, Scholarship, SavedScholarship,
-  Category, OnboardingStep, User,
+  Category, OnboardingStep,
+  SavedScholarship,
+  Scholarship,
+  User,
+  UserStats,
 } from "../api";
+import { useAuth } from "../context/AuthContext";
 
 // ── Home ──────────────────────────────────────────────────
 export function useHomeData() {
@@ -212,18 +215,22 @@ export function useOnboarding() {
 
   useEffect(() => { refetch(); }, [refetch]);
 
-  const submit = async (answers: Record<string, string[]>) => {
-    if (!token) return false;
-    setSubmitting(true);
-    try {
-      await api.submitOnboarding(token, answers);
-      return true;
-    } catch {
-      return false;
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
+   const submit = async (answers: Record<string, string[]>) => {
+  if (!token) {
+    console.log("No token found");
+    return false;
+  }
+  setSubmitting(true);
+  try {
+    console.log("Submitting answers:", JSON.stringify(answers));
+    await api.submitOnboarding(token, answers);
+    return true;
+  } catch (e) {
+    console.log("Submit error:", e);
+    return false;
+  } finally {
+    setSubmitting(false);
+  }
+};
   return { steps, loading, error, refetch, submit, submitting };
 }

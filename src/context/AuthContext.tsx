@@ -1,17 +1,13 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   createContext,
+  ReactNode,
   useContext,
   useEffect,
   useState,
-  ReactNode,
 } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
- import { 
-  User,
-  getProfile,
-  signUp as apiSignUp,
-  signIn as apiSignIn
-} from "../api";
+import * as api from "../api";
+import { User } from "../api";
 
 type AuthContextType = {
   token: string | null;
@@ -37,58 +33,92 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-  const restore = async () => {
-  try {
-    const stored = await AsyncStorage.getItem("schola_token");
-    if (stored) {
-      const storedUser = await AsyncStorage.getItem("schola_user");
-      if (storedUser) {
-        setToken(stored);
-        setUser(JSON.parse(storedUser));
-      } else {
-        const profile = await getProfile(stored);
-        setToken(stored);
-        setUser(profile as any);
-        await AsyncStorage.setItem("schola_user", JSON.stringify(profile));
+    const restore = async () => {
+      try {
+        const stored = await AsyncStorage.getItem("schola_token");
+        if (stored) {
+          // Check if token is expired
+          try {
+            const parts = stored.split(".");
+            if (parts.length === 3) {
+              const payload = JSON.parse(atob(parts[1]));
+              const isExpired = payload.exp * 1000 < Date.now();
+              if (isExpired) {
+                console.log("Token expired — clearing session");
+                await AsyncStorage.removeItem("schola_token");
+                await AsyncStorage.removeItem("schola_user");
+                setLoading(false);
+                return;
+              }
+            }
+          } catch {
+            // If we can't parse the token clear it
+            await AsyncStorage.removeItem("schola_token");
+            await AsyncStorage.removeItem("schola_user");
+            setLoading(false);
+            return;
+          }
+
+          const storedUser = await AsyncStorage.getItem("schola_user");
+          if (storedUser) {
+            setToken(stored);
+            setUser(JSON.parse(storedUser));
+          } else {
+            // Token exists but no user — fetch from backend
+            try {
+              const profile = await api.getProfile(stored);
+              setToken(stored);
+              setUser(profile as any);
+              await AsyncStorage.setItem("schola_user", JSON.stringify(profile));
+            } catch {
+              await AsyncStorage.removeItem("schola_token");
+            }
+          }
+        }
+      } catch (e) {
+        console.log("Restore error:", e);
+        await AsyncStorage.removeItem("schola_token");
+        await AsyncStorage.removeItem("schola_user");
+      } finally {
+        setLoading(false);
       }
-      }
-    } catch {
-    await AsyncStorage.removeItem("schola_token");
-     await AsyncStorage.removeItem("schola_user");
-     } finally {
-    setLoading(false);
-    }
-   };
+    };
     restore();
   }, []);
 
-    const signUp = async (name: string, email: string, password: string) => {
-    const { token: t, user: u } = await apiSignUp(name, email, password);
+  const signUp = async (name: string, email: string, password: string) => {
+    const { token: t, user: u } = await api.signUp(name, email, password);
     await AsyncStorage.setItem("schola_token", t);
     await AsyncStorage.setItem("schola_user", JSON.stringify(u));
     setToken(t);
     setUser(u as any);
-    };
+  };
 
- 
-    const signIn = async (email: string, password: string) => {
-    const { token: t, user: u } = await apiSignIn(email, password);
+  const signIn = async (email: string, password: string) => {
+    const { token: t, user: u } = await api.signIn(email, password);
     await AsyncStorage.setItem("schola_token", t);
     await AsyncStorage.setItem("schola_user", JSON.stringify(u));
     setToken(t);
     setUser(u as any);
-};
+  };
 
-  // ── signOut ───────────────────────────────────────────────
   const signOut = async () => {
+    if (token) {
+      try { await api.signOut(token); } catch {}
+    }
     await AsyncStorage.removeItem("schola_token");
+    await AsyncStorage.removeItem("schola_user");
     setToken(null);
     setUser(null);
   };
 
-  // ── updateUser — for local optimistic updates ─────────────
   const updateUser = (updates: Partial<User>) => {
-    setUser(prev => (prev ? { ...prev, ...updates } : prev));
+    setUser(prev => {
+      if (!prev) return prev;
+      const updated = { ...prev, ...updates };
+      AsyncStorage.setItem("schola_user", JSON.stringify(updated));
+      return updated;
+    });
   };
 
   return (

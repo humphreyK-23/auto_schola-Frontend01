@@ -18,7 +18,6 @@ export type User = {
 export type AuthResponse = { token: string; user: User };
 
 export type Scholarship = {
-  applicationUrl(applicationUrl: any): unknown;
   id: string;
   title: string;
   amount: number;
@@ -28,6 +27,7 @@ export type Scholarship = {
   about?: string;
   eligibility?: string;
   requirements?: string;
+  applicationUrl?: string;
 };
 
 export type SavedScholarship = Scholarship & {
@@ -54,7 +54,7 @@ export type UserStats = {
   applied: number;
 };
 
-  export async function api<T>(
+async function api<T>(
   endpoint: string,
   options?: RequestInit,
   token?: string
@@ -73,6 +73,7 @@ export type UserStats = {
   return res.json();
 }
 
+// ── Auth ──────────────────────────────────────────────────
 export const signUp = (name: string, email: string, password: string) =>
   api<AuthResponse>("/auth/signup", {
     method: "POST",
@@ -88,6 +89,7 @@ export const signIn = (email: string, password: string) =>
 export const signOut = (token: string) =>
   api<{ ok: boolean }>("/auth/signout", { method: "POST" }, token);
 
+// ── Onboarding ────────────────────────────────────────────
 export const getOnboardingSteps = () =>
   api<OnboardingStep[]>("/onboarding/steps");
 
@@ -100,12 +102,14 @@ export const submitOnboarding = (
     body: JSON.stringify({ answers }),
   }, token);
 
+// ── Home ──────────────────────────────────────────────────
 export const getUserStats = (token: string) =>
   api<UserStats>("/users/me/stats", {}, token);
 
 export const getMatches = (token: string) =>
   api<Scholarship[]>("/users/me/matches", {}, token);
 
+// ── Explore ───────────────────────────────────────────────
 export const getCategories = () =>
   api<Category[]>("/categories");
 
@@ -115,6 +119,7 @@ export const getTrending = () =>
 export const searchScholarships = (query: string) =>
   api<Scholarship[]>(`/scholarships/search?q=${encodeURIComponent(query)}`);
 
+// ── Detail ────────────────────────────────────────────────
 export const getScholarship = (id: string) =>
   api<Scholarship>(`/scholarships/${id}`);
 
@@ -127,9 +132,19 @@ export const saveScholarship = (token: string, id: string) =>
 export const unsaveScholarship = (token: string, id: string) =>
   api<{ ok: boolean }>(`/users/me/saved/${id}`, { method: "DELETE" }, token);
 
+// ── Mark Applied ──────────────────────────────────────────
+export const markApplied = (token: string, scholarshipId: string) =>
+  api<{ ok: boolean; appliedCount: number }>(
+    `/users/me/applied/${scholarshipId}`,
+    { method: "POST" },
+    token
+  );
+
+// ── Saved ─────────────────────────────────────────────────
 export const getSaved = (token: string) =>
   api<SavedScholarship[]>("/users/me/saved", {}, token);
 
+// ── Profile ───────────────────────────────────────────────
 export const getProfile = (token: string) =>
   api<User>("/users/me/profile", {}, token);
 

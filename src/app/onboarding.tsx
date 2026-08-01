@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { View, Text, Pressable, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
+import { useState } from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { Logo, Spinner } from "../component";
 import { useOnboarding } from "../hooks";
 
@@ -31,14 +31,18 @@ export default function OnboardingScreen() {
   const isActive = (optId: string) =>
     (answers[cur?.id || ""] || []).includes(optId);
 
-  const handleNext = async () => {
-    if (isLast) {
-      const ok = await submit(answers);
-      if (ok) router.replace("../(tabs)/home");
+    const handleNext = async () => {
+  if (isLast) {
+    const ok = await submit(answers);
+    if (ok) {
+      router.replace("/(tabs)/home");
     } else {
-      setIdx(i => i + 1);
+      alert("Something went wrong. Please try again.");
     }
-  };
+  } else {
+    setIdx(i => i + 1);
+  }
+};
 
   return (
     <View className="flex-1 bg-linen">

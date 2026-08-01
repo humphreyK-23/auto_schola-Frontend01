@@ -1,17 +1,28 @@
-import { useState } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useState } from "react";
 import {
-  View, Text, ScrollView, Pressable,
-  TextInput, ActivityIndicator,
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { AsyncState, Logo, Spinner, Tag } from "../../component";
 import { useAuth } from "../../context/AuthContext";
 import { useProfile } from "../../hooks";
-import { Logo, Tag, AsyncState, Spinner } from "../../component";
 
 export default function ProfileScreen() {
   const router = useRouter();
   const { signOut } = useAuth();
   const { profile, loading, error, refetch, saveGpa, savingGpa } = useProfile();
+
+   useFocusEffect(
+  useCallback(() => {
+    refetch();
+  }, [refetch])
+);
+
 
   // ── GPA ────────────────────────────────────────────────
   const [editingGpa,   setEditingGpa]   = useState(false);

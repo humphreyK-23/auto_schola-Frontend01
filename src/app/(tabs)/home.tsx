@@ -26,8 +26,14 @@ export default function HomeScreen() {
       : matches.filter(s =>
           s.tags.some(t => t.toLowerCase().includes(filter.toLowerCase()))
         );
-
-  return (
+           const getGreeting = () => {
+        const hour = new Date().getHours();
+      if (hour >= 5 && hour < 12)  return "Good morning,";
+     if (hour >= 12 && hour < 17) return "Good afternoon,";
+     if (hour >= 17 && hour < 21) return "Good evening,";
+     return "Good night,";
+     };
+return (
     <View className="flex-1 bg-linen">
       <View className="bg-walnut px-5 pt-14 pb-5">
         <View className="flex-row justify-between items-center mb-4">
@@ -65,10 +71,10 @@ export default function HomeScreen() {
             </View>
           </View>
         </View>
-        <Text className="text-white/45 text-xs">Good morning,</Text>
-        <Text className="text-white text-xl font-black font-serif mb-3">
-          {firstName} 👋
-        </Text>
+            <Text className="text-white/45 text-xs">{getGreeting()}</Text>
+          <Text className="text-white text-xl font-black font-serif mb-3">
+            {firstName} 👋
+            </Text>
         {loading ? (
           <View className="flex-row gap-2">
             {[1, 2, 3].map(i => (

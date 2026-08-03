@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { View, Text, Pressable, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
-import { useAuth } from "../../context/AuthContext";
+import { useState } from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { FormInput, Logo, Spinner } from "../../component";
+import { useAuth } from "../../context/AuthContext";
 
 export default function SignInScreen() {
   const router = useRouter();
@@ -45,7 +45,10 @@ export default function SignInScreen() {
         )}
         <FormInput label="Email"    value={email}    onChangeText={setEmail}    placeholder="you@email.com" keyboardType="email-address" />
         <FormInput label="Password" value={password} onChangeText={setPassword} placeholder="••••••••" secureTextEntry />
-        <Pressable className="self-end mb-5">
+          <Pressable
+          onPress={() => router.push("/(auth)/forgot-password")}
+          className="self-end mb-5"
+        >
           <Text className="text-terracotta text-xs font-bold">Forgot password?</Text>
         </Pressable>
         <Pressable

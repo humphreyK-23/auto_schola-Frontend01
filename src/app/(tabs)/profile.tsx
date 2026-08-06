@@ -125,7 +125,7 @@ export default function ProfileScreen() {
           {/* ── CARD 1: PROFILE TAGS ──────────────────────── */}
           <View className="bg-cream border border-sand rounded-2xl p-4 mb-2.5">
             <Text className="font-black text-walnut text-xs font-serif mb-2.5">
-              🏷️ My Profile Tags
+               My Profile Tags
             </Text>
             <View className="flex-row flex-wrap gap-1.5">
               {profile.tags.map(t => <Tag key={t} label={t} />)}
@@ -290,7 +290,7 @@ export default function ProfileScreen() {
           {/* ── CARD 3: ACTIVITY ──────────────────────────── */}
           <View className="bg-cream border border-sand rounded-2xl p-4 mb-2.5">
             <Text className="font-black text-walnut text-xs font-serif mb-2.5">
-              📊 My Activity
+               My Activity
             </Text>
             <View className="flex-row gap-2.5">
               {[
@@ -315,7 +315,7 @@ export default function ProfileScreen() {
           {/* ── CARD 4: SETTINGS ──────────────────────────── */}
           <View className="bg-cream border border-sand rounded-2xl p-4 mb-6">
             <Text className="font-black text-walnut text-xs font-serif mb-2.5">
-              ⚙️ Settings
+               Settings
             </Text>
 
             <Pressable

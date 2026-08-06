@@ -109,7 +109,7 @@ export default function ExploreScreen() {
                       backgroundColor: isSelected ? "#3D2C1E" : "#FFFDF9",
                     }}
                   >
-                    <Text className="text-lg">{c.icon}</Text>
+                  
                     <View>
                       <Text
                         className="font-bold text-xs"
@@ -168,7 +168,7 @@ export default function ExploreScreen() {
                 </View>
                 <View className="flex-row justify-between items-center mt-2">
                   <Text className="text-rust text-[11px] font-bold">
-                    ⏰ {s.deadline}
+                    {s.deadline}
                   </Text>
                   <Text className="text-terracotta text-[11px] font-bold">
                     {s.match}% match

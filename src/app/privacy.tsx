@@ -1,5 +1,5 @@
-import { View, Text, ScrollView, Pressable } from "react-native";
 import { useRouter } from "expo-router";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { Logo } from "../component";
 
 export default function PrivacyScreen() {
@@ -29,7 +29,7 @@ export default function PrivacyScreen() {
 
         <View className="bg-cream border border-sand rounded-2xl p-4 mb-4">
           <Text className="font-black text-walnut text-xs font-serif mb-3">
-            🔒 Data & Privacy
+             Data & Privacy
           </Text>
           {[
             { title: "Download My Data", desc: "Get a copy of all your Schola data" },
@@ -50,7 +50,7 @@ export default function PrivacyScreen() {
 
         <View className="bg-cream border border-sand rounded-2xl p-4 mb-4">
           <Text className="font-black text-walnut text-xs font-serif mb-3">
-            📋 Legal
+             Legal
           </Text>
           {[
             { title: "Privacy Policy", desc: "How we collect and use your data" },

@@ -106,7 +106,7 @@ export default function OnboardingScreen() {
           >
             {submitting && <Spinner />}
             <Text className="text-walnut font-black text-[15px] font-serif">
-              {isLast ? "Find My Scholarships →" : "Next"}
+              {isLast ? "Find My Scholarships" : "Next"}
             </Text>
           </Pressable>
         </View>

@@ -1,12 +1,12 @@
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import {
-    NativeSyntheticEvent,
-    Pressable, ScrollView,
-    Text,
-    TextInput,
-    TextInputKeyPressEventData,
-    View,
+  NativeSyntheticEvent,
+  Pressable, ScrollView,
+  Text,
+  TextInput,
+  TextInputKeyPressEventData,
+  View,
 } from "react-native";
 import { Logo, Spinner } from "../../component";
 
@@ -169,14 +169,14 @@ export default function ForgotPasswordScreen() {
         {/* Error */}
         {error !== "" && (
           <View style={{ backgroundColor: "#FEF2F2", borderWidth: 1, borderColor: "#C0392B", borderRadius: 12, padding: 12, marginBottom: 16 }}>
-            <Text style={{ color: "#C0392B", fontSize: 12, fontWeight: "600" }}>⚠️ {error}</Text>
+            <Text style={{ color: "#C0392B", fontSize: 12, fontWeight: "600" }}> {error}</Text>
           </View>
         )}
 
         {/* Success */}
         {message !== "" && (
           <View style={{ backgroundColor: "#F0FDF4", borderWidth: 1, borderColor: "#4CAF50", borderRadius: 12, padding: 12, marginBottom: 16 }}>
-            <Text style={{ color: "#166534", fontSize: 12, fontWeight: "600" }}>✅ {message}</Text>
+            <Text style={{ color: "#166534", fontSize: 12, fontWeight: "600" }}> {message}</Text>
           </View>
         )}
 

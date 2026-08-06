@@ -110,9 +110,9 @@ export default function ScholarshipDetailScreen() {
 
           <ScrollView className="flex-1 px-4 pt-4">
             {[
-              ["📋", "About",        scholarship.about        ?? ""],
-              ["✅", "Eligibility",  scholarship.eligibility  ?? ""],
-              ["📎", "Requirements", scholarship.requirements ?? ""],
+              [ "About",        scholarship.about        ?? ""],
+              [ "Eligibility",  scholarship.eligibility  ?? ""],
+              ["Requirements", scholarship.requirements ?? ""],
             ].map(([icon, title, text]) => (
               <View key={title} className="bg-cream border border-sand rounded-2xl p-4 mb-2.5">
                 <Text className="font-black text-walnut text-xs font-serif mb-1.5">

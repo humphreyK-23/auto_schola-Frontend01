@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { View, Text, ScrollView, Pressable, Switch } from "react-native";
 import { useRouter } from "expo-router";
+import { useState } from "react";
+import { Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { Logo } from "../component";
 
 type NotificationSetting = {
@@ -92,7 +92,7 @@ export default function NotificationsScreen() {
         {/* Push notifications master toggle */}
         <View className="bg-cream border border-sand rounded-2xl p-4 mb-4">
           <Text className="font-black text-walnut text-xs font-serif mb-1">
-            🔔 Push Notifications
+             Push Notifications
           </Text>
           <Text className="text-terracotta text-xs mb-3">
             Enable push notifications to stay updated on your scholarships
@@ -115,7 +115,7 @@ export default function NotificationsScreen() {
         {/* Individual toggles */}
         <View className="bg-cream border border-sand rounded-2xl p-4 mb-4">
           <Text className="font-black text-walnut text-xs font-serif mb-3">
-            ⚙️ Notification Types
+            Notification Types
           </Text>
           {settings.map((setting, index) => (
             <View
@@ -145,7 +145,7 @@ export default function NotificationsScreen() {
         {/* Deadline reminders timing */}
         <View className="bg-cream border border-sand rounded-2xl p-4 mb-4">
           <Text className="font-black text-walnut text-xs font-serif mb-3">
-            ⏰ Deadline Reminder Timing
+            Deadline Reminder Timing
           </Text>
           {["1 week before", "3 days before", "1 day before"].map((option, i, arr) => (
             <Pressable

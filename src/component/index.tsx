@@ -1,6 +1,9 @@
 import {
-  View, Text, ActivityIndicator,
-  Pressable, TextInput,
+  ActivityIndicator,
+  Pressable,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 
 export const Spinner = ({
@@ -26,9 +29,9 @@ export const Tag = ({
   </View>
 );
 
-export const ScholarshipCard = ({
-  scholarship,
-  onPress,
+    export const ScholarshipCard = ({
+    scholarship,
+    onPress,
 }: {
   scholarship: {
     title: string;
@@ -69,7 +72,7 @@ export const ScholarshipCard = ({
     </View>
     <View className="flex-row justify-between items-center mt-2.5">
       <Text className="text-rust text-[11px] font-bold">
-        ⏰ {scholarship.deadline}
+         {scholarship.deadline}
       </Text>
       <Pressable className="bg-walnut rounded-lg px-3.5 py-1.5">
         <Text className="text-linen text-[11px] font-bold">Apply →</Text>

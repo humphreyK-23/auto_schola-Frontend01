@@ -109,7 +109,7 @@ export default function SavedScreen() {
                 </View>
                 <View className="flex-row justify-between items-center mt-2.5">
                   <Text className="text-rust text-[11px] font-bold">
-                    ⏰ {s.deadline}
+                     {s.deadline}
                   </Text>
                   <View className="flex-row gap-1.5">
                     {/* Remove button */}

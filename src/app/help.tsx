@@ -1,6 +1,6 @@
-import { useState } from "react"
-import { View, Text, ScrollView, Pressable } from "react-native";
 import { useRouter } from "expo-router";
+import { useState } from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { Logo } from "../component";
 
 export default function HelpScreen() {
@@ -55,7 +55,7 @@ export default function HelpScreen() {
 
         <View className="bg-cream border border-sand rounded-2xl p-4 mb-4">
           <Text className="font-black text-walnut text-xs font-serif mb-3">
-            ❓ FAQ
+             FAQ
           </Text>
           {faqs.map((faq, i) => (
             <Pressable
@@ -82,10 +82,10 @@ export default function HelpScreen() {
 
         <View className="bg-cream border border-sand rounded-2xl p-4 mb-4">
           <Text className="font-black text-walnut text-xs font-serif mb-3">
-            📬 Contact Us
+             Contact Us
           </Text>
           {[
-            { title: "Email Support", desc: "support@schola.app" },
+            { title: "Email Support", desc: "schola.apppp@gmail.com" },
             { title: "Report a Bug", desc: "Help us improve Schola" },
           ].map((item, i, arr) => (
             <Pressable

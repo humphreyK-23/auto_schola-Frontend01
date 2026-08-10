@@ -13,7 +13,7 @@ type AuthContextType = {
   token: string | null;
   user: User | null;
   loading: boolean;
-  signUp: (name: string, email: string, password: string) => Promise<void>;
+  signUp: (firstName: string, lastName: string, email: string, password: string) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   updateUser: (updates: Partial<User>) => void;
@@ -86,8 +86,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     restore();
   }, []);
 
-  const signUp = async (name: string, email: string, password: string) => {
-    const { token: t, user: u } = await api.signUp(name, email, password);
+  const signUp = async (
+    firstName: string,
+    lastName: string,
+    email: string,
+    password: string
+  ) => {
+    const { token: t, user: u } = await api.signUp(firstName, lastName, email, password);
     await AsyncStorage.setItem("schola_token", t);
     await AsyncStorage.setItem("schola_user", JSON.stringify(u));
     setToken(t);

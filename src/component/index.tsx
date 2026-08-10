@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import {
   ActivityIndicator,
   Pressable,
@@ -29,9 +30,9 @@ export const Tag = ({
   </View>
 );
 
-    export const ScholarshipCard = ({
-    scholarship,
-    onPress,
+export const ScholarshipCard = ({
+  scholarship,
+  onPress,
 }: {
   scholarship: {
     title: string;
@@ -57,7 +58,9 @@ export const Tag = ({
           <Text className="font-normal text-[11px] text-terracotta"> /yr</Text>
         </Text>
         <View className="flex-row flex-wrap gap-1.5 mt-2">
-          {scholarship.tags.map(t => <Tag key={t} label={t} />)}
+          {scholarship.tags.map((t) => (
+            <Tag key={t} label={t} />
+          ))}
         </View>
       </View>
       <View className="items-center w-11 shrink-0">
@@ -72,7 +75,7 @@ export const Tag = ({
     </View>
     <View className="flex-row justify-between items-center mt-2.5">
       <Text className="text-rust text-[11px] font-bold">
-         {scholarship.deadline}
+        {scholarship.deadline}
       </Text>
       <Pressable className="bg-walnut rounded-lg px-3.5 py-1.5">
         <Text className="text-linen text-[11px] font-bold">Apply →</Text>
@@ -106,9 +109,14 @@ export const AsyncState = ({
   if (error) {
     return (
       <View className="py-10 px-6 items-center">
-        <Text className="text-terracotta text-sm text-center mb-3">{error}</Text>
+        <Text className="text-terracotta text-sm text-center mb-3">
+          {error}
+        </Text>
         {onRetry && (
-          <Pressable onPress={onRetry} className="bg-walnut rounded-full px-5 py-2">
+          <Pressable
+            onPress={onRetry}
+            className="bg-walnut rounded-full px-5 py-2"
+          >
             <Text className="text-linen text-xs font-bold">Retry</Text>
           </Pressable>
         )}
@@ -118,7 +126,9 @@ export const AsyncState = ({
   if (isEmpty) {
     return (
       <View className="py-10 px-6 items-center">
-        <Text className="text-terracotta text-sm text-center">{emptyMessage}</Text>
+        <Text className="text-terracotta text-sm text-center">
+          {emptyMessage}
+        </Text>
       </View>
     );
   }
@@ -133,6 +143,8 @@ export const FormInput = ({
   secureTextEntry = false,
   error,
   keyboardType = "default" as any,
+  trailingIcon,
+  onTrailingIconPress,
 }: {
   label: string;
   value: string;
@@ -141,23 +153,36 @@ export const FormInput = ({
   secureTextEntry?: boolean;
   error?: string;
   keyboardType?: any;
+  trailingIcon?: string;
+  onTrailingIconPress?: () => void;
 }) => (
   <View className="mb-4">
     <Text className="text-[11px] font-bold text-terracotta mb-1.5 tracking-wide uppercase">
       {label}
     </Text>
-    <TextInput
-      value={value}
-      onChangeText={onChangeText}
-      placeholder={placeholder}
-      secureTextEntry={secureTextEntry}
-      keyboardType={keyboardType}
-      autoCapitalize="none"
-      placeholderTextColor="#C4B5A5"
-      className={`bg-cream border rounded-xl px-4 py-3 text-sm text-walnut ${
-        error ? "border-error" : "border-sand"
-      }`}
-    />
+    <View className="relative">
+      <TextInput
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        secureTextEntry={secureTextEntry}
+        keyboardType={keyboardType}
+        autoCapitalize="none"
+        placeholderTextColor="#C4B5A5"
+        className={`bg-cream border rounded-xl px-4 py-3 text-sm text-walnut ${
+          error ? "border-error" : "border-sand"
+        } ${trailingIcon ? "pr-10" : ""}`}
+      />
+      {trailingIcon && onTrailingIconPress && (
+        <Pressable
+          onPress={onTrailingIconPress}
+          className="absolute right-3 top-1/2 -translate-y-1/2"
+          hitSlop={10}
+        >
+          <Ionicons name={trailingIcon as any} size={20} color="#3D2C1E" />
+        </Pressable>
+      )}
+    </View>
     {error && <Text className="text-error text-[11px] mt-1">{error}</Text>}
   </View>
 );

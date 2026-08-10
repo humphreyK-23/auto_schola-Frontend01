@@ -3,6 +3,8 @@ const BASE_URL = "http://192.168.0.123:8080";
 export type User = {
   id: string;
   name: string;
+  firstName?: string;
+  lastName?: string;
   email: string;
   initials: string;
   completion: number;
@@ -74,10 +76,15 @@ async function api<T>(
 }
 
 // ── Auth ──────────────────────────────────────────────────
-export const signUp = (name: string, email: string, password: string) =>
+export const signUp = (
+  firstName: string,
+  lastName: string,
+  email: string,
+  password: string
+) =>
   api<AuthResponse>("/auth/signup", {
     method: "POST",
-    body: JSON.stringify({ name, email, password }),
+    body: JSON.stringify({ firstName, lastName, email, password }),
   });
 
 export const signIn = (email: string, password: string) =>

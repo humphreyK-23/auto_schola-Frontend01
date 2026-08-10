@@ -7,36 +7,40 @@ import { FormInput, Logo, Spinner } from "../../component";
 export default function SignUpScreen() {
   const router = useRouter();
   const { signUp } = useAuth();
-  const [name, setName]         = useState("");
-  const [email, setEmail]       = useState("");
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm]   = useState("");
-  const [loading, setLoading]   = useState(false);
-  const [error, setError]       = useState("");
-  const [fieldErrors, setFE]    = useState<Record<string, string>>({});
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName]   = useState("");
+  const [email, setEmail]         = useState("");
+  const [password, setPassword]   = useState("");
+  const [confirm, setConfirm]     = useState("");
+  const [loading, setLoading]     = useState(false);
+  const [error, setError]         = useState("");
+  const [fieldErrors, setFE]      = useState<Record<string, string>>({});
 
   const validate = () => {
     const errs: Record<string, string> = {};
-    if (!name.trim())          errs.name     = "Name is required.";
-    if (!email.includes("@")) errs.email    = "Enter a valid email.";
-    if (password.length < 6)  errs.password = "Password must be at least 6 characters.";
-    if (password !== confirm)  errs.confirm  = "Passwords do not match.";
+    if (!firstName.trim())         errs.firstName = "First name is required.";
+    if (!lastName.trim())          errs.lastName  = "Last name is required.";
+    if (!email.includes("@"))     errs.email     = "Enter a valid email.";
+    if (password.length < 6)      errs.password  = "Password must be at least 6 characters.";
+    if (password !== confirm)      errs.confirm   = "Passwords do not match.";
     setFE(errs);
     return Object.keys(errs).length === 0;
   };
-      const handleSignUp = async () => {
+
+  const handleSignUp = async () => {
     if (!validate()) return;
     setLoading(true);
     setError("");
-      try {
-    await signUp(name.trim(), email, password);
-    router.replace("/onboarding");
-  } catch (e) {
-    setError(e instanceof Error ? e.message : "Sign up failed.");
-  } finally {
-    setLoading(false);
-  }
-};
+
+    try {
+      await signUp(firstName.trim(), lastName.trim(), email, password);
+      router.replace("/onboarding");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Sign up failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View className="flex-1 bg-linen">
@@ -55,10 +59,11 @@ export default function SignUpScreen() {
             <Text className="text-error text-xs font-semibold">⚠️ {error}</Text>
           </View>
         )}
-        <FormInput label="Full Name"        value={name}     onChangeText={setName}     placeholder="Your full name"    error={fieldErrors.name} />
-        <FormInput label="Email"            value={email}    onChangeText={setEmail}    placeholder="you@email.com"     error={fieldErrors.email}    keyboardType="email-address" />
-        <FormInput label="Password"         value={password} onChangeText={setPassword} placeholder="Min. 6 characters" error={fieldErrors.password} secureTextEntry />
-        <FormInput label="Confirm Password" value={confirm}  onChangeText={setConfirm}  placeholder="Re-enter password" error={fieldErrors.confirm}  secureTextEntry />
+        <FormInput label="First Name"       value={firstName} onChangeText={setFirstName} placeholder="First name" error={fieldErrors.firstName} />
+        <FormInput label="Last Name"        value={lastName}  onChangeText={setLastName}  placeholder="Last name"  error={fieldErrors.lastName} />
+        <FormInput label="Email"            value={email}     onChangeText={setEmail}     placeholder="you@email.com" error={fieldErrors.email} keyboardType="email-address" />
+        <FormInput label="Password"         value={password}  onChangeText={setPassword}  placeholder="Min. 6 characters" error={fieldErrors.password} secureTextEntry />
+        <FormInput label="Confirm Password" value={confirm}   onChangeText={setConfirm}   placeholder="Re-enter password" error={fieldErrors.confirm} secureTextEntry />
         <Pressable
           onPress={handleSignUp}
           disabled={loading}

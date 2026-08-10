@@ -89,7 +89,9 @@ export default function ProfileScreen() {
                 </View>
                 <View className="flex-1">
                   <Text className="text-white text-lg font-black font-serif">
-                    {profile.name}
+                    {profile.firstName && profile.lastName
+                      ? `${profile.firstName} ${profile.lastName}`
+                      : profile.name}
                   </Text>
                   <Text className="text-white/45 text-xs">{profile.email}</Text>
                 </View>

@@ -7,24 +7,28 @@ import { useAuth } from "../../context/AuthContext";
 export default function SignInScreen() {
   const router = useRouter();
   const { signIn } = useAuth();
-  const [email, setEmail]       = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading]   = useState(false);
-  const [error, setError]       = useState("");
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSignIn = async () => {
-  if (!email || !password) { setError("Please fill in all fields."); return; }
-  setLoading(true);
-  setError("");
-  try {
-    await signIn(email, password);
-    router.replace("/(tabs)/home");
-  } catch (e) {
-    setError(e instanceof Error ? e.message : "Sign in failed.");
-  } finally {
-    setLoading(false);
-  }
-};
+    if (!email || !password) {
+      setError("Please fill in all fields.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      await signIn(email, password);
+      router.replace("/(tabs)/home");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Sign in failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View className="flex-1 bg-linen">
@@ -37,19 +41,38 @@ export default function SignInScreen() {
           Sign in to continue to your matches.
         </Text>
       </View>
-      <ScrollView className="flex-1 px-6 pt-7" keyboardShouldPersistTaps="handled">
+      <ScrollView
+        className="flex-1 px-6 pt-7"
+        keyboardShouldPersistTaps="handled"
+      >
         {error !== "" && (
           <View className="bg-red-50 border border-error rounded-xl px-4 py-3 mb-4">
             <Text className="text-error text-xs font-semibold">⚠️ {error}</Text>
           </View>
         )}
-        <FormInput label="Email"    value={email}    onChangeText={setEmail}    placeholder="you@email.com" keyboardType="email-address" />
-        <FormInput label="Password" value={password} onChangeText={setPassword} placeholder="••••••••" secureTextEntry />
-          <Pressable
+        <FormInput
+          label="Email"
+          value={email}
+          onChangeText={setEmail}
+          placeholder="you@email.com"
+          keyboardType="email-address"
+        />
+        <FormInput
+          label="Password"
+          value={password}
+          onChangeText={setPassword}
+          placeholder="••••••••"
+          secureTextEntry={!isPasswordVisible}
+          trailingIcon={isPasswordVisible ? "eye-off" : "eye"}
+          onTrailingIconPress={() => setIsPasswordVisible((v) => !v)}
+        />
+        <Pressable
           onPress={() => router.push("/(auth)/forgot-password")}
           className="self-end mb-5"
         >
-          <Text className="text-terracotta text-xs font-bold">Forgot password?</Text>
+          <Text className="text-terracotta text-xs font-bold">
+            Forgot password?
+          </Text>
         </Pressable>
         <Pressable
           onPress={handleSignIn}
@@ -63,7 +86,10 @@ export default function SignInScreen() {
         </Pressable>
         <Text className="text-center text-terracotta text-sm mt-5">
           Don't have an account?{" "}
-          <Text onPress={() => router.push("/(auth)/signup")} className="text-walnut font-black">
+          <Text
+            onPress={() => router.push("/(auth)/signup")}
+            className="text-walnut font-black"
+          >
             Sign up
           </Text>
         </Text>
